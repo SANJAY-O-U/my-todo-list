@@ -1,38 +1,228 @@
-.App {
+/* Neumorphism Base Color */
+:root {
+  --bg-color: #e0e5ec;
+  --main-text: #5f6f87;
+  --shadow-light: #ffffff;
+  --shadow-dark: #a3b1c6;
+  --primary-color: #4a77e5; /* Blue for primary actions */
+  --success-color: #2ecc71;
+  --delete-color: #e74c3c;
+}
+
+body {
+  font-family: 'Poppins', sans-serif; /* Using a modern, clean font */
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--main-text);
+}
+
+.todo-container {
+  background-color: var(--bg-color);
+  padding: 2.5rem;
+  border-radius: 20px;
+  /* Main Neumorphic effect: light top/left, dark bottom/right */
+  box-shadow: 8px 8px 15px var(--shadow-dark), -8px -8px 15px var(--shadow-light);
+  max-width: 600px;
+  width: 100%;
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-bottom: 2rem;
+  /* Inner shadow for embossed text effect */
+  text-shadow: 2px 2px 4px var(--shadow-light), -2px -2px 4px var(--shadow-dark);
+}
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+/* --- Input and Select Styles --- */
+.task-input, .priority-select, .due-date-input {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--bg-color);
+  font-size: 1rem;
+  color: var(--main-text);
+  
+  /* Recessed (pressed) Neumorphic effect */
+  box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+  width: 95%; /* Adjusting width due to padding */
+}
+
+.options-group {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.priority-select, .due-date-input {
+    flex: 1;
+}
+
+/* --- Button Styles (Extruded Effect) --- */
+.add-btn {
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  /* Extruded Neumorphic effect */
+  box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+  transition: all 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #3b64c7;
+}
+
+.add-btn:active {
+  /* Pressed effect on click */
+  box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+  transform: scale(0.98);
+}
+
+/* --- List Styles --- */
+.todo-list {
+  list-style: none;
+  padding: 0;
+}
+
+.todo-item {
+  background-color: var(--bg-color);
+  padding: 1.2rem;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  /* Subtle extruded effect for list items */
+  box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  transition: all 0.3s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+}
+
+.todo-item.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+  font-style: italic;
+  /* Recessed look for completed tasks */
+  box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+}
+
+.todo-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.todo-text {
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.todo-details {
+  font-size: 0.75em;
+  color: var(--main-text);
+  margin-top: 4px;
+}
+
+/* Priority Indicator Colors (only border-left is visible) */
+.todo-item.low-priority { border-left: 5px solid var(--success-color); }
+.todo-item.medium-priority { border-left: 5px solid #f39c12; }
+.todo-item.high-priority { border-left: 5px solid var(--delete-color); }
+
+.todo-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Action Button Styles (Small, Circular, Extruded) */
+.complete-btn, .delete-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* Make them circular */
+  border: none;
+  color: white;
+  font-size: 0.7em;
+  font-weight: bold;
+  box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+  transition: all 0.2s ease;
+}
+
+.complete-btn { 
+    background-color: var(--success-color); 
+    /* Using symbols for aesthetic appeal */
+    content: '✓'; 
+    padding: 0; 
+}
+.delete-btn { 
+    background-color: var(--delete-color); 
+    content: 'X'; 
+    padding: 0;
+}
+
+.complete-btn:hover, .delete-btn:hover {
+    box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+}
+
+.complete-btn:active, .delete-btn:active {
+    box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+    transform: scale(0.9);
+}
+
+/* Adjusting text for buttons */
+.complete-btn { font-size: 0; }
+.complete-btn::before { content: '✓'; font-size: 1rem; }
+.delete-btn { font-size: 0; }
+.delete-btn::before { content: '✕'; font-size: 1rem; }
+
+
+/* --- Modal Styles (Consistent Neumorphism) --- */
+.alarm-modal-overlay {
+  /* ... same fixed positioning ... */
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.alarm-modal {
+  background: var(--bg-color);
+  padding: 30px;
+  border-radius: 20px;
+  /* Extruded effect */
+  box-shadow: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.alarm-modal h2 {
+  color: var(--delete-color); 
+  text-shadow: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.alarm-modal button {
+  background-color: var(--primary-color);
   color: white;
+  border-radius: 15px;
+  box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+  transition: all 0.2s ease;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.alarm-modal button:active {
+    box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
 }
